@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+<h1>Услуги</h1>
+
+<div class="filter-bar">
+    <a href="{{ url_for('services') }}"
+       class="filter-btn {% if not active_cat %}active{% endif %}">Все</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('services', category=cat) }}"
+       class="filter-btn {% if active_cat == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+<div class="cards-grid">
+    {% for svc in services %}
+    <div class="card">
+        <div class="card-cat">{{ svc.category }}</div>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.description }}</p>
+        <p class="price">от {{ svc.price_per_page | int }} ₽/стр.</p>
+        <a href="{{ url_for('contacts') }}" class="btn btn-sm">Заказать</a>
+    </div>
+    {% else %}
+    <p>Услуги в выбранной категории не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

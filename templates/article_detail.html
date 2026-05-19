@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<article class="article-full">
+    <div class="article-meta">
+        <span class="news-date">{{ article.created_at.strftime('%d.%m.%Y') }}</span>
+        <span class="news-cat">{{ article.category }}</span>
+        {% if article.author %}
+            <span class="news-author">Автор: {{ article.author.username }}</span>
+        {% endif %}
+    </div>
+    <h1>{{ article.title }}</h1>
+    <div class="article-body">
+        {% for paragraph in article.body.split('\n') %}
+            {% if paragraph.strip() %}
+                <p>{{ paragraph }}</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="article-back">
+        <a href="{{ url_for('news') }}" class="btn btn-outline">← Назад к новостям</a>
+    </div>
+</article>
+{% endblock %}

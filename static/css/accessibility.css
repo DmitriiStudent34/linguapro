@@ -1,0 +1,152 @@
+/*
+ * Стиль для слабовидящих — ГОСТ Р 52872-2012
+ * Включается кнопкой «Для слабовидящих» на сайте.
+ * Применяется поверх style.css через включение данного файла.
+ */
+
+:root {
+    --clr-primary: #003d80;
+    --clr-primary-dark: #002455;
+    --clr-accent: #007a44;
+    --clr-bg: #fefefe;
+    --clr-surface: #ffffff;
+    --clr-text: #000000;
+    --clr-muted: #333333;
+    --clr-border: #000000;
+}
+
+/* Увеличенный базовый шрифт и межстрочный интервал */
+body {
+    font-size: 20px;
+    line-height: 2;
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Максимальный контраст текста */
+p, li, td, th, label, span {
+    color: #000000;
+}
+
+a {
+    color: #003d80;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+a:hover {
+    color: #000000;
+    background: #ffff00;
+}
+
+/* Увеличенный шрифт заголовков */
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+
+/* Кнопки — чёрные рамки, жирный текст */
+.btn {
+    font-size: 1rem;
+    font-weight: 900;
+    border: 3px solid #000000;
+    padding: 0.6rem 1.3rem;
+}
+
+/* Поля ввода — толстая чёрная рамка */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    border: 3px solid #000000;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Шапка — чёрно-белая схема */
+.site-header {
+    background: #ffffff;
+    border-bottom: 3px solid #000000;
+}
+
+.logo {
+    color: #000000;
+}
+
+.main-nav a {
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 700;
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    border-bottom-color: #000000;
+    color: #000000;
+}
+
+/* Поле поиска */
+.search-form input {
+    font-size: 1rem;
+    border: 2px solid #000000;
+}
+
+.search-form button {
+    background: #000000;
+    font-size: 1rem;
+}
+
+#toggle-access {
+    background: #003d80;
+    font-size: 1rem;
+    border: 2px solid #000000;
+}
+
+/* Карточки */
+.card {
+    border: 2px solid #000000;
+    background: #ffffff;
+}
+
+/* Новости */
+.news-item {
+    border-left: 6px solid #000000;
+    background: #ffffff;
+}
+
+.news-cat {
+    background: #000000;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* Таблицы */
+.admin-table th {
+    background: #000000;
+    color: #ffffff;
+}
+
+.admin-table td {
+    font-size: 1rem;
+}
+
+/* Герой */
+.hero {
+    background: #003d80;
+}
+
+/* Подвал */
+.site-footer {
+    background: #000000;
+}
+
+.footer-col a,
+.footer-col p {
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+.footer-bottom {
+    font-size: 1rem;
+    color: #cccccc;
+}

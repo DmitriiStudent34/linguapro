@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Панель управления{% endblock %}
+
+{% block content %}
+<h1>Панель управления</h1>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <span class="stat-num">{{ articles_count }}</span>
+        <span class="stat-label">Статей</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">{{ services_count }}</span>
+        <span class="stat-label">Услуг</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">{{ messages | length }}</span>
+        <span class="stat-label">Новых сообщений</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-num">{{ users | length }}</span>
+        <span class="stat-label">Пользователей</span>
+    </div>
+</div>
+
+<div class="admin-nav">
+    <a href="{{ url_for('admin_articles') }}" class="btn">Управление статьями</a>
+    <a href="{{ url_for('admin_article_new') }}" class="btn btn-outline">+ Новая статья</a>
+    <a href="{{ url_for('admin_services') }}" class="btn">Управление услугами</a>
+    <a href="{{ url_for('admin_service_new') }}" class="btn btn-outline">+ Новая услуга</a>
+</div>
+
+{% if messages %}
+<h2>Новые сообщения</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Имя</th>
+            <th>E-mail</th>
+            <th>Сообщение</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td>{{ msg.name }}</td>
+            <td>{{ msg.email }}</td>
+            <td>{{ msg.body[:80] }}…</td>
+            <td>
+                <form method="post"
+                      action="{{ url_for('admin_message_read', msg_id=msg.id) }}">
+                    <button type="submit" class="btn btn-sm">Прочитано</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if user_role == 'admin' %}
+<h2>Пользователи</h2>
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>Логин</th>
+            <th>E-mail</th>
+            <th>Роль</th>
+            <th>Создан</th>
+            <th>Изменить роль</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.created_at.strftime('%d.%m.%Y') }}</td>
+            <td>
+                {% if u.id != session.get('user_id') %}
+                <form method="post"
+                      action="{{ url_for('admin_change_role', user_id=u.id) }}">
+                    <select name="role">
+                        <option value="visitor" {% if u.role=='visitor' %}selected{% endif %}>
+                            visitor</option>
+                        <option value="editor" {% if u.role=='editor' %}selected{% endif %}>
+                            editor</option>
+                        <option value="admin" {% if u.role=='admin' %}selected{% endif %}>
+                            admin</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm">OK</button>
+                </form>
+                {% else %}
+                    <em>текущий</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

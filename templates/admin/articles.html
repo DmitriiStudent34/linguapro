@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Статьи — Панель{% endblock %}
+
+{% block content %}
+<h1>Управление статьями</h1>
+<a href="{{ url_for('admin_article_new') }}" class="btn" style="margin-bottom:1rem">+ Новая статья</a>
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Заголовок</th>
+            <th>Категория</th>
+            <th>Дата</th>
+            <th>Опубликована</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for art in articles %}
+        <tr>
+            <td>{{ art.id }}</td>
+            <td>{{ art.title[:60] }}</td>
+            <td>{{ art.category }}</td>
+            <td>{{ art.created_at.strftime('%d.%m.%Y') }}</td>
+            <td>{{ 'Да' if art.published else 'Нет' }}</td>
+            <td>
+                <a href="{{ url_for('admin_article_edit', article_id=art.id) }}"
+                   class="btn btn-sm">Изменить</a>
+                <form method="post"
+                      action="{{ url_for('admin_article_delete', article_id=art.id) }}"
+                      style="display:inline"
+                      onsubmit="return confirm('Удалить статью?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('admin_panel') }}" class="btn btn-outline" style="margin-top:1rem">
+    ← Панель управления
+</a>
+{% endblock %}

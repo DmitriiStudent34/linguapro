@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<h1>Контакты</h1>
+
+<div class="contacts-grid">
+    <div class="contacts-info">
+        <h2>Реквизиты</h2>
+        <p><strong>Адрес:</strong> г. Тюмень, ул. Центральная, 15, офис 202</p>
+        <p><strong>Телефон:</strong> <a href="tel:+73452123456">+7 (3452) 123-456</a></p>
+        <p><strong>E-mail:</strong> <a href="mailto:info@linguapro.ru">info@linguapro.ru</a></p>
+        <p><strong>Режим работы:</strong> Пн–Вс с 9:00 до 21:00</p>
+
+        <h2>Как добраться</h2>
+        <p>Офис расположен в центре города, в двух минутах пешком от остановки
+        «Центральная площадь». Ближайшие автобусы: 15, 23, 41.</p>
+    </div>
+
+    <div class="contacts-form">
+        <h2>Обратная связь</h2>
+        <form method="post" action="{{ url_for('contacts') }}" novalidate>
+            <div class="form-group">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" required
+                       placeholder="Иван Петров">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" required
+                       placeholder="ivanov@mail.ru">
+            </div>
+            <div class="form-group">
+                <label for="body">Сообщение *</label>
+                <textarea id="body" name="body" rows="5" required
+                          placeholder="Опишите вашу задачу…"></textarea>
+            </div>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

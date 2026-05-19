@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ЛингваПро{% endblock %} — Бюро переводов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" id="main-style">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accessibility.css') }}"
+          id="access-style" disabled>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+            <span class="logo-icon">🌐</span>
+            <span class="logo-text">ЛингваПро</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="{{ url_for('index') }}"
+               {% if request.endpoint == 'index' %}class="active"{% endif %}>Главная</a>
+            <a href="{{ url_for('services') }}"
+               {% if request.endpoint == 'services' %}class="active"{% endif %}>Услуги</a>
+            <a href="{{ url_for('news') }}"
+               {% if request.endpoint in ('news', 'article_detail') %}class="active"{% endif %}>Новости</a>
+            <a href="{{ url_for('about') }}"
+               {% if request.endpoint == 'about' %}class="active"{% endif %}>О нас</a>
+            <a href="{{ url_for('contacts') }}"
+               {% if request.endpoint == 'contacts' %}class="active"{% endif %}>Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <form action="{{ url_for('search') }}" method="get"
+                  class="search-form" role="search">
+                <input type="search" name="q" placeholder="Поиск…"
+                       aria-label="Поиск по сайту"
+                       value="{{ request.args.get('q', '') }}">
+                <button type="submit" aria-label="Найти">🔍</button>
+            </form>
+
+            <button id="toggle-access" title="Версия для слабовидящих">
+                👁 Для слабовидящих
+            </button>
+
+            {% if logged_user %}
+                {% if user_role in ('admin', 'editor') %}
+                    <a href="{{ url_for('admin_panel') }}" class="btn btn-sm">Панель</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">Выйти</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-sm">Войти</a>
+                <a href="{{ url_for('register') }}" class="btn btn-sm btn-outline">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-col">
+            <strong>ЛингваПро</strong>
+            <p>Профессиональные переводческие услуги с 2010 года</p>
+        </div>
+        <div class="footer-col">
+            <strong>Навигация</strong>
+            <a href="{{ url_for('services') }}">Услуги</a>
+            <a href="{{ url_for('news') }}">Новости</a>
+            <a href="{{ url_for('about') }}">О нас</a>
+            <a href="{{ url_for('contacts') }}">Контакты</a>
+            <a href="{{ url_for('sitemap') }}">Карта сайта</a>
+        </div>
+        <div class="footer-col">
+            <strong>Контакты</strong>
+            <p>г. Тюмень, ул. Центральная, 15</p>
+            <p>+7 (3452) 123-456</p>
+            <p>info@linguapro.ru</p>
+            <p>Пн–Вс: 9:00 – 21:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            © {{ current_year }} Бюро переводов «ЛингваПро»
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

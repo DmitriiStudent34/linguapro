@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{% if article %}Редактировать статью{% else %}Новая статья{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if article %}Редактировать статью{% else %}Новая статья{% endif %}</h1>
+
+<form method="post" novalidate>
+    <div class="form-group">
+        <label for="title">Заголовок *</label>
+        <input type="text" id="title" name="title" required
+               value="{{ article.title if article else '' }}">
+    </div>
+    <div class="form-group">
+        <label for="category">Категория</label>
+        <input type="text" id="category" name="category"
+               value="{{ article.category if article else 'Новости' }}"
+               placeholder="Новости / Советы / Акции">
+    </div>
+    <div class="form-group">
+        <label for="body">Текст статьи *</label>
+        <textarea id="body" name="body" rows="10" required>{{ article.body if article else '' }}</textarea>
+    </div>
+    <div class="form-group form-check">
+        <input type="checkbox" id="published" name="published"
+               {% if not article or article.published %}checked{% endif %}>
+        <label for="published">Опубликовать</label>
+    </div>
+    <button type="submit" class="btn">Сохранить</button>
+    <a href="{{ url_for('admin_articles') }}" class="btn btn-outline">Отмена</a>
+</form>
+{% endblock %}

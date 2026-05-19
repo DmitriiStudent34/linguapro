@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Поиск{% endblock %}
+
+{% block content %}
+<h1>Результаты поиска</h1>
+
+{% if query %}
+    <p>Запрос: <strong>{{ query }}</strong></p>
+
+    {% if results_articles or results_services %}
+        {% if results_articles %}
+        <h2>Статьи и новости ({{ results_articles | length }})</h2>
+        <div class="news-list">
+            {% for art in results_articles %}
+            <article class="news-item">
+                <span class="news-date">{{ art.created_at.strftime('%d.%m.%Y') }}</span>
+                <h3><a href="{{ url_for('article_detail', article_id=art.id) }}">{{ art.title }}</a></h3>
+                <p>{{ art.body[:180] }}…</p>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if results_services %}
+        <h2>Услуги ({{ results_services | length }})</h2>
+        <div class="cards-grid">
+            {% for svc in results_services %}
+            <div class="card">
+                <div class="card-cat">{{ svc.category }}</div>
+                <h3>{{ svc.title }}</h3>
+                <p>{{ svc.description[:120] }}…</p>
+                <p class="price">от {{ svc.price_per_page | int }} ₽/стр.</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% else %}
+        <p>По запросу «{{ query }}» ничего не найдено. Попробуйте другой запрос.</p>
+    {% endif %}
+{% else %}
+    <p>Введите запрос в строку поиска.</p>
+{% endif %}
+{% endblock %}

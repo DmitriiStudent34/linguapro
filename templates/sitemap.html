@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Карта сайта{% endblock %}
+
+{% block content %}
+<h1>Карта сайта</h1>
+
+<div class="sitemap">
+    <ul class="sitemap-root">
+        <li>
+            <a href="{{ url_for('index') }}">Главная страница</a>
+        </li>
+        <li>
+            <a href="{{ url_for('services') }}">Услуги</a>
+            <ul>
+                <li><a href="{{ url_for('services', category='Письменный') }}">Письменный перевод</a></li>
+                <li><a href="{{ url_for('services', category='Устный') }}">Устный перевод</a></li>
+                <li><a href="{{ url_for('services', category='Юридический') }}">Юридический перевод</a></li>
+                <li><a href="{{ url_for('services', category='Медицинский') }}">Медицинский перевод</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="{{ url_for('news') }}">Новости и статьи</a>
+            <ul>
+                <li><a href="{{ url_for('news', category='Новости') }}">Новости</a></li>
+                <li><a href="{{ url_for('news', category='Советы') }}">Советы</a></li>
+                <li><a href="{{ url_for('news', category='Акции') }}">Акции</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="{{ url_for('about') }}">О нас</a>
+        </li>
+        <li>
+            <a href="{{ url_for('contacts') }}">Контакты</a>
+        </li>
+        <li>
+            <a href="{{ url_for('search') }}">Поиск по сайту</a>
+        </li>
+        <li>
+            <a href="{{ url_for('login') }}">Вход в личный кабинет</a>
+        </li>
+        <li>
+            <a href="{{ url_for('register') }}">Регистрация</a>
+        </li>
+    </ul>
+</div>
+{% endblock %}

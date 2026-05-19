@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+<h1>Новости и статьи</h1>
+
+<div class="filter-bar">
+    <a href="{{ url_for('news') }}"
+       class="filter-btn {% if not active_cat %}active{% endif %}">Все</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('news', category=cat) }}"
+       class="filter-btn {% if active_cat == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+<div class="news-list">
+    {% for art in articles %}
+    <article class="news-item">
+        <div class="news-meta">
+            <span class="news-date">{{ art.created_at.strftime('%d.%m.%Y') }}</span>
+            <span class="news-cat">{{ art.category }}</span>
+        </div>
+        <h2><a href="{{ url_for('article_detail', article_id=art.id) }}">{{ art.title }}</a></h2>
+        <p>{{ art.body[:200] }}…</p>
+        <a href="{{ url_for('article_detail', article_id=art.id) }}" class="read-more">Читать →</a>
+    </article>
+    {% else %}
+    <p>Публикации не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

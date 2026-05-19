@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Бюро переводов «ЛингваПро»</h1>
+    <p class="hero-sub">Профессиональные переводы на 30+ языков · Нотариальное заверение · Апостиль</p>
+    <div class="hero-btns">
+        <a href="{{ url_for('services') }}" class="btn">Наши услуги</a>
+        <a href="{{ url_for('contacts') }}" class="btn btn-outline">Оставить заявку</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Популярные услуги</h2>
+    <div class="cards-grid">
+        {% for svc in services %}
+        <div class="card">
+            <h3>{{ svc.title }}</h3>
+            <p>{{ svc.description[:120] }}…</p>
+            <p class="price">от {{ svc.price_per_page | int }} ₽/стр.</p>
+            <a href="{{ url_for('services', category=svc.category) }}" class="btn btn-sm">Подробнее</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="section-link">
+        <a href="{{ url_for('services') }}">Все услуги →</a>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <h2>Почему выбирают нас</h2>
+    <div class="features-grid">
+        <div class="feature">
+            <span class="feature-icon">🎓</span>
+            <h4>Дипломированные переводчики</h4>
+            <p>Штатные специалисты с профильным высшим образованием и опытом от 5 лет</p>
+        </div>
+        <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <h4>Срочный перевод</h4>
+            <p>Выполняем срочные заказы в течение нескольких часов</p>
+        </div>
+        <div class="feature">
+            <span class="feature-icon">📜</span>
+            <h4>Нотариальное заверение</h4>
+            <p>Собственный нотариус — заверение в день обращения</p>
+        </div>
+        <div class="feature">
+            <span class="feature-icon">🌍</span>
+            <h4>30+ языков</h4>
+            <p>Европейские, азиатские и редкие языки</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Последние новости</h2>
+    <div class="news-list">
+        {% for art in news %}
+        <article class="news-item">
+            <span class="news-date">{{ art.created_at.strftime('%d.%m.%Y') }}</span>
+            <span class="news-cat">{{ art.category }}</span>
+            <h3><a href="{{ url_for('article_detail', article_id=art.id) }}">{{ art.title }}</a></h3>
+            <p>{{ art.body[:160] }}…</p>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="section-link">
+        <a href="{{ url_for('news') }}">Все новости →</a>
+    </div>
+</section>
+{% endblock %}
